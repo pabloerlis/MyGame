@@ -14,6 +14,8 @@ Phaser 3, TypeScript, Vite, Playwright e Node.js 22. A cena inicial é apenas um
 
 ## Desenvolvimento
 ```sh
+python -m pip install -r requirements-tools.txt
+python -m tools.prepare_lab
 npm install
 npm run dev
 npm run check
@@ -35,3 +37,5 @@ A primeira instalação gera package-lock.json; a CI disponibiliza o lockfile ju
 ## Ferramentas de produção
 - [Pipeline de sprites](docs/SPRITE_PIPELINE.md): referência, normalização, atlas, preview e registro de assets.
 - [Sprite Workshop](https://github.com/pabloerlis/MyGame/actions/workflows/sprite-workshop.yml): processamento manual de PNGs no GitHub Actions.
+
+O laboratório usa uma sequência geométrica sintética gerada durante a CI para verificar idle/walk e controles; não é um personagem final. Para execução fora da CI, rode a preparação antes de iniciar ou compilar.

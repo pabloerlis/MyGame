@@ -27,3 +27,6 @@ O raw precisa ser PNG com transparência real e dimensões exatamente iguais ao 
 
 ## Workflow
 CI gera fixture geométrica sintética, roda testes e publica artefato sprite-pipeline-evidence. Fixture não é personagem final e não entra no manifesto de produção. O workflow manual Sprite Workshop processa entradas já commitadas no repo e disponibiliza resultados; por segurança não altera o repositório. Revisar a arte e registrar no manifesto são etapas explícitas. O asset precisa ser integrado à cena e testado visualmente antes de aprovação.
+
+## Teste dentro da engine
+`python -m tools.prepare_lab` gera evidências e copia somente o atlas e metadados sintéticos para `public/assets/_lab/` (ignorado pelo Git). A CI executa este comando antes do build. A cena usa o atlas para validar carregamento, animação walk/idle, orientação e movimento. Playwright captura estados e verifica a troca de animação. O material é uma fixture, não uma aprovação estética.

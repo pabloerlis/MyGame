@@ -1,33 +1,72 @@
 import Phaser from 'phaser';
 import { move, START_X } from '../systems/movement';
+
+const FIXTURE = 'qa-walk';
 export class LabScene extends Phaser.Scene {
   private xPos = START_X;
-  private actor!: Phaser.GameObjects.Rectangle;
+  private actor!: Phaser.GameObjects.Sprite;
   private keys!: Phaser.Types.Input.Keyboard.CursorKeys;
   private left = false;
   private right = false;
+  private cleanup = new AbortController();
   constructor() { super('lab'); }
+  preload() {
+    this.load.spritesheet(FIXTURE, 'assets/_lab/atlas.png', { frameWidth: 64, frameHeight: 64 });
+  }
   create() {
+    this.cleanup = new AbortController();
+    const signal = this.cleanup.signal;
+    this.xPos = START_X;
+    this.left = this.right = false;
     this.add.rectangle(320, 290, 640, 140, 0x252e38);
     this.add.rectangle(320, 220, 640, 2, 0x59697a);
-    this.actor = this.add.rectangle(this.xPos, 204, 18, 32, 0xd6b47c);
+    this.actor = this.add.sprite(this.xPos, 220, FIXTURE, 0).setOrigin(32 / 64, 53 / 64);
+    if (this.textures.exists(FIXTURE) && !this.anims.exists(FIXTURE)) {
+      this.anims.create({ key: FIXTURE, frames: this.anims.generateFrameNumbers(FIXTURE, { start: 0, end: 5 }), frameRate: 10, repeat: -1 });
+    }
     this.keys = this.input.keyboard!.createCursorKeys();
     const bind = (id: string, set: (value: boolean) => void) => {
       const button = document.getElementById(id)!;
-      button.addEventListener('pointerdown', (e) => { button.setPointerCapture(e.pointerId); set(true); });
-      for (const type of ['pointerup','pointercancel','lostpointercapture']) button.addEventListener(type, () => set(false));
+      button.addEventListener('pointerdown', e => { button.setPointerCapture(e.pointerId); set(true); }, { signal });
+      for (const type of ['pointerup','pointercancel','lostpointercapture']) button.addEventListener(type, () => set(false), { signal });
     };
     bind('left', v => this.left = v);
     bind('right', v => this.right = v);
-    document.getElementById('reset')!.addEventListener('click', () => { this.xPos = START_X; this.left = this.right = false; });
+    const clear = () => {
+      this.left = this.right = false;
+      this.input.keyboard?.resetKeys();
+    };
+    window.addEventListener('blur', clear, { signal });
+    document.getElementById('reset')!.addEventListener('click', () => {
+      this.xPos = START_X;
+      clear();
+      this.actor.anims.stop();
+      this.actor.setFlipX(false);
+      if (this.textures.exists(FIXTURE)) this.actor.setFrame(0);
+    }, { signal });
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.cleanup.abort());
+    document.body.dataset.fixture = this.textures.exists(FIXTURE) ? 'loaded' : 'missing';
     this.report();
     document.body.dataset.ready = 'true';
   }
   update(_time: number, delta: number) {
     const axis = Number(this.right || this.keys.right.isDown) - Number(this.left || this.keys.left.isDown);
+    const old = this.xPos;
     this.xPos = move(this.xPos, axis, Math.min(delta, 100) / 1000);
     this.actor.x = this.xPos;
+    if (axis) this.actor.setFlipX(axis < 0);
+    if (this.anims.exists(FIXTURE)) {
+      if (old !== this.xPos) this.actor.play(FIXTURE, true);
+      else if (this.actor.anims.isPlaying) {
+        this.actor.anims.stop();
+        this.actor.setFrame(0);
+      }
+    }
     this.report();
   }
-  private report() { document.getElementById('status')!.textContent = 'X: ' + Math.round(this.xPos); }
+  private report() {
+    document.getElementById('status')!.textContent = 'X: ' + Math.round(this.xPos);
+    document.body.dataset.animation = this.actor.anims.isPlaying ? 'walk' : 'idle';
+    document.body.dataset.frame = String(this.actor.frame.name);
+  }
 }
