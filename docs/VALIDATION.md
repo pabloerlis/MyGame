@@ -30,3 +30,12 @@ Ambiente independente: Node 22.16.0, Python 3.13, Pillow 12.3.0 (CI configurada 
 
 ### Gate para copiar a base
 Ainda pendente: execução real da CI, instalação com npm ci, typecheck, build, Playwright, inspeção das evidências do navegador e confirmação de lockfile versionado. Inicie Game Studio CI com persist_lockfile=true e publish=false. Verifique configurações de Actions se não houver Run workflow. A issue #1 registra a solicitação anterior.
+
+## 2026-12-02 — catálogo reutilizável
+
+Referência: baa9a08c5e8ed173f531bea8bdf5cf26baa515f1. Execução independente: 6 testes Python e 6 testes Node/TypeScript, todos aprovados; geração de fixture de seis frames e validação do catálogo QA (1 asset) aprovadas. Manifesto de produção vazio validado. Arquivos novos conferidos por hash Git:
+- src/assets/catalog.ts: bf063952130845620037019f285cc6dd7183e97b
+- tests/unit/catalog.test.ts: 9cab19b184de55b170ab07118b5a59d449e46526
+- tools/prepare_lab.py: f5467332aca2a30f90d07985d8c327bdefb31d2c
+
+Registro npm continua inacessível por DNS no ambiente independente. Typecheck completo, adapter Phaser, BootScene, Playwright e CI ainda não homologados. Não copiar como template homologado antes da execução real.
