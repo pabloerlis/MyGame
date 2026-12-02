@@ -2,6 +2,9 @@
 
 Laboratório de desenvolvimento de jogos 2D via ChatGPT (modo Chat), GitHub e GitHub Actions. Não requer Codex, editor local ou API de IA paga.
 
+## Base reutilizável
+A estrutura é ponto de partida para jogos independentes; veja [procedimento para criar cópias](docs/TEMPLATE.md).
+
 ## Fluxo
 1. No chat, descreva uma tarefa e peça para ler AGENTS.md e a skill do projeto.
 2. O agente lê as skills especialistas locais, consulta código e documentação, implementa e registra commits.
@@ -24,7 +27,7 @@ npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
-A primeira instalação gera package-lock.json; a CI disponibiliza o lockfile junto aos artefatos até ele ser versionado. Depois, a CI usa npm ci.
+A CI gera o lockfile inicial quando ausente, instala com npm ci e o registra na branch padrão após aprovação de todos os testes. Se já existir, instala sem reescrevê-lo. Veja [inicialização e cópias](docs/TEMPLATE.md).
 
 ## Referências
 - [Regras para agentes](AGENTS.md)
@@ -36,6 +39,6 @@ A primeira instalação gera package-lock.json; a CI disponibiliza o lockfile ju
 
 ## Ferramentas de produção
 - [Pipeline de sprites](docs/SPRITE_PIPELINE.md): referência, normalização, atlas, preview e registro de assets.
-- [Sprite Workshop](https://github.com/pabloerlis/MyGame/actions/workflows/sprite-workshop.yml): processamento manual de PNGs no GitHub Actions.
+- [Sprite Workshop](.github/workflows/sprite-workshop.yml): processamento manual de PNGs no GitHub Actions.
 
 O laboratório usa uma sequência geométrica sintética gerada durante a CI para verificar idle/walk e controles; não é um personagem final. Para execução fora da CI, rode a preparação antes de iniciar ou compilar.

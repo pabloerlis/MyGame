@@ -4,7 +4,11 @@
 - [x] Implementar ferramentas de sprites, validador de assets, fixtures e testes.
 - [x] Integrar pipeline de sprites à CI e workflow manual.
 - [x] Integrar fixture de animação ao laboratório e adicionar testes Playwright.
-- [ ] Validar execução CI e versionar lockfile.
+- [x] Automatizar bootstrap, instalação reproduzível e versionamento do lockfile após validação.
+- [x] Documentar cópias independentes e disparo da CI pelo proprietário.
+- [ ] Confirmar execução CI, commit do lockfile e inspecionar evidências visuais.
+## Etapas reservadas a futuros jogos (não bloqueiam a base técnica)
+
 - [ ] Aprovar conceito e direção artística.
 - [ ] Laboratório de personagem: quadro base, idle, walk/run, transições, controle.
 - [ ] Laboratório de combate: apenas após aprovação de mecânicas.

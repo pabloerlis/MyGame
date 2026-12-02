@@ -34,3 +34,20 @@ test('pointer controls move and release', async ({ page }) => {
   await page.mouse.up();
   await expect(page.locator('body')).toHaveAttribute('data-animation', 'idle');
 });
+
+test('touch controls support a held press on mobile', async ({ page, browserName, isMobile }) => {
+  test.skip(browserName !== 'chromium' || !isMobile, 'mobile Chromium touch coverage');
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  const box = await page.getByRole('button', { name: 'Direita' }).boundingBox();
+  if (!box) throw new Error('missing right touch control');
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }] });
+    await expect.poll(async () => Number((await page.locator('#status').innerText()).split(': ')[1])).toBeGreaterThan(340);
+  } finally {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await cdp.detach();
+  }
+  await expect(page.locator('body')).toHaveAttribute('data-animation', 'idle');
+});

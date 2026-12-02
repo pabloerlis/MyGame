@@ -1,11 +1,16 @@
 name: Game Studio CI
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
-    branches: [main]
+  issues:
+    types: [opened]
   workflow_dispatch:
     inputs:
+      persist_lockfile:
+        description: Versionar lockfile inicial após validação
+        type: boolean
+        default: true
       publish:
         description: Publicar no GitHub Pages (requer Pages configurado)
         type: boolean
@@ -20,10 +25,15 @@ concurrency:
 
 jobs:
   validate:
+    if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && github.event.issue.title == '[studio-ci] validate')
+    outputs:
+      lock_missing: ${{ steps.lock.outputs.missing }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -40,9 +50,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
+      - name: Resolve initial lockfile if absent
+        id: lock
         run: |
-          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+          if [ -f package-lock.json ]; then
+            echo 'missing=false' >> "$GITHUB_OUTPUT"
+          else
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+            echo 'missing=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Dependency lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-lockfile
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Reproducible installation
+        run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: npm run test:unit
       - run: npm run build
@@ -61,24 +86,57 @@ jobs:
       - name: Compiled game
         uses: actions/upload-artifact@v4
         with:
-          name: mygame-web
+          name: game-web
           path: dist/
           retention-days: 7
-      - name: Dependency lockfile
-        uses: actions/upload-artifact@v4
-        with:
-          name: dependency-lockfile
-          path: package-lock.json
-          retention-days: 7
       - name: Pages artifact
-        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref_name == github.event.repository.default_branch
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist/
 
+  persist-lockfile:
+    needs: validate
+    if: >-
+      needs.validate.outputs.lock_missing == 'true' &&
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' && inputs.persist_lockfile) ||
+       (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && github.event.issue.title == '[studio-ci] validate'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: dependency-lockfile
+          path: .
+      - name: Commit validated lockfile
+        env:
+          TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+          VALIDATED_SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          test -s package-lock.json
+          git fetch origin "$TARGET_BRANCH"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$VALIDATED_SHA" ]; then
+            echo '::error::Branch changed after validation; rerun on new head.'
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- package-lock.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'chore: persist validated npm lockfile'
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+
   deploy:
     needs: validate
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     permissions:
       pages: write
