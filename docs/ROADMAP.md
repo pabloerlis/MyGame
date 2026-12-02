@@ -4,7 +4,10 @@
 - [x] Implementar ferramentas de sprites, validador de assets, fixtures e testes.
 - [x] Integrar pipeline de sprites à CI e workflow manual.
 - [x] Integrar fixture de animação ao laboratório e adicionar testes Playwright.
-- [x] Automatizar bootstrap, instalação reproduzível e versionamento do lockfile após validação.
+- [x] Configurar diagnóstico independente de Actions.
+- [x] Confirmar Actions Health #1 por captura do GitHub (sucesso, main, 8 s).
+- [x] Separar geração e versionamento inicial do lockfile da compilação.
+- [ ] Confirmar package-lock.json versionado e instalação limpa.
 - [x] Documentar cópias independentes e disparo da CI pelo proprietário.
 - [x] Validar independentemente os oito testes unitários e a geração de sprites (ver VALIDATION.md).
 - [x] Implementar carregamento de sprites por catálogo, adaptador Phaser e testes de contrato.

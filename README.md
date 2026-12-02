@@ -27,7 +27,7 @@ npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
-A CI gera o lockfile inicial quando ausente, instala com npm ci e o registra na branch padrão após aprovação de todos os testes. Se já existir, instala sem reescrevê-lo. Veja [inicialização e cópias](docs/TEMPLATE.md).
+O workflow [Dependency Lockfile](.github/workflows/dependency-lockfile.yml) gera o lockfile inicial, verifica uma instalação limpa com npm ci --ignore-scripts e o registra na branch padrão. Se já existir, verifica sem reescrever. Game Studio CI exige o lockfile versionado e executa npm ci normal, compilação e testes separadamente. Veja [inicialização e cópias](docs/TEMPLATE.md).
 
 ## Referências
 - [Regras para agentes](AGENTS.md)

@@ -39,3 +39,9 @@ Referência: baa9a08c5e8ed173f531bea8bdf5cf26baa515f1. Execução independente: 
 - tools/prepare_lab.py: f5467332aca2a30f90d07985d8c327bdefb31d2c
 
 Registro npm continua inacessível por DNS no ambiente independente. Typecheck completo, adapter Phaser, BootScene, Playwright e CI ainda não homologados. Não copiar como template homologado antes da execução real.
+
+## Etapas 1 e 2 da homologação
+
+Etapa 1 aprovada por evidência visual do aplicativo GitHub fornecida pelo proprietário: Actions Health #1, disparado pelo commit de diagnóstico na branch main, sucesso em 8 segundos. A consulta de runs pelo conector não retornou o registro, portanto a captura é a evidência de execução.
+
+Etapa 2: workflow Dependency Lockfile separado para gerar e verificar a instalação sem scripts antes de gravar package-lock.json. Confirmação do arquivo e do resultado do workflow ainda pendente. A compilação e os testes integrados ficam para as etapas seguintes.
