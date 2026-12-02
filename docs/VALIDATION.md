@@ -45,3 +45,5 @@ Registro npm continua inacessível por DNS no ambiente independente. Typecheck c
 Etapa 1 aprovada por evidência visual do aplicativo GitHub fornecida pelo proprietário: Actions Health #1, disparado pelo commit de diagnóstico na branch main, sucesso em 8 segundos. A consulta de runs pelo conector não retornou o registro, portanto a captura é a evidência de execução.
 
 Etapa 2: workflow Dependency Lockfile separado para gerar e verificar a instalação sem scripts antes de gravar package-lock.json. Confirmação do arquivo e do resultado do workflow ainda pendente. A compilação e os testes integrados ficam para as etapas seguintes.
+
+Etapa 2 concluída: proprietário confirmou execução bem-sucedida; commit automático `fea09b0e7a7d3f1b900e1f298bf1beaf531536f3` contém package-lock.json v3, 74 entradas incluindo raiz, versões compatíveis com package.json e integridade presente nos pacotes. Etapa 3: correção de Texture.has(String(i)) conforme assinatura Phaser 3.90, workflow Build Check isolado; execução ainda pendente de evidência. Playwright e testes unitários não são executados por este workflow.

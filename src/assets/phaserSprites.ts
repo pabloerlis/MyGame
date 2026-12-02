@@ -11,7 +11,7 @@ export function installAnimation(scene: Phaser.Scene, asset: SpriteAsset): void 
   if (!scene.textures.exists(asset.key)) throw new Error('Sprite not loaded: ' + asset.key);
   const texture = scene.textures.get(asset.key);
   for (let i=0; i<asset.frameCount; i++) {
-    if (!texture.has(i)) throw new Error('Missing frame ' + i + ': ' + asset.key);
+    if (!texture.has(String(i))) throw new Error('Missing frame ' + i + ': ' + asset.key);
   }
   // Phaser adds per-frame duration to the base frame duration.
   const baseDuration = Math.min(...asset.durationsMs);

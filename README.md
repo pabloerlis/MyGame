@@ -43,6 +43,9 @@ O workflow [Dependency Lockfile](.github/workflows/dependency-lockfile.yml) gera
 
 O laboratório usa uma sequência geométrica sintética gerada durante a CI para verificar idle/walk e controles; não é um personagem final. Para execução fora da CI, rode a preparação antes de iniciar ou compilar.
 
+## Verificação isolada de compilação
+[Build Check](.github/workflows/build-check.yml) instala dependências versionadas, verifica TypeScript, prepara assets, compila Vite e valida o conteúdo do dist sem executar testes Playwright ou publicar.
+
 ## Estado de validação
 Consulte [VALIDATION.md](docs/VALIDATION.md) para evidências, resultados e bloqueios da homologação da base.
 
