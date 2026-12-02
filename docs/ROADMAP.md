@@ -17,6 +17,7 @@
 - [x] Confirmar Test Check aprovado (run 46942386456); inspeção visual completa permanece para homologação.
 - [x] Homologar configuração centralizada de runtime, validação e regressões (etapa 5; Test Check run 46946762607).
 - [x] Aprovar testes automatizados do sistema de controles (etapa 6; Test Check run 46972173009); gamepad físico e inspeção visual pendentes.
+- [ ] Homologar gerenciamento de cenas (etapa 7: carregamento, descarregamento, transições e recuperação).
 ## Etapas reservadas a futuros jogos (não bloqueiam a base técnica)
 
 - [ ] Aprovar conceito e direção artística.

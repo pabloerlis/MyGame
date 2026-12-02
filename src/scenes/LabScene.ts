@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { BrowserControls } from '../input/browserControls';
+import { bindSceneReload, reflectScene, sceneFlow } from './sceneRuntime';
 import { GAME_CONFIG } from '../config/game';
 import { move, START_X } from '../systems/movement';
 
@@ -10,38 +11,64 @@ export class LabScene extends Phaser.Scene {
   private asset!: SpriteAsset;
   private xPos = START_X;
   private actor!: Phaser.GameObjects.Sprite;
-  private controls!: BrowserControls;
+  private controls?: BrowserControls;
   constructor() { super('lab'); }
+  init() {
+    const flow = sceneFlow(this);
+    reflectScene(flow);
+    bindSceneReload(this, 'lab', flow);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.controls?.dispose();
+      this.controls = undefined;
+      // The reserved QA fixture is exclusively owned by this lab.
+      const key = GAME_CONFIG.assets.fixtureKey;
+      if (this.anims.exists(key)) this.anims.remove(key);
+      if (this.textures.exists(key)) this.textures.remove(key);
+    });
+  }
   preload() {
-    this.asset = this.registry.get('lab-fixture') as SpriteAsset;
-    queueSprite(this, this.asset);
+    try {
+      this.asset = this.registry.get('lab-fixture') as SpriteAsset;
+      if (!this.asset || this.asset.key !== GAME_CONFIG.assets.fixtureKey) throw new Error('Missing QA fixture');
+      queueSprite(this, this.asset);
+    } catch (error) {
+      const flow = sceneFlow(this);
+      flow.fail('lab', 'Falha ao carregar sprite de teste: ' + String(error));
+      reflectScene(flow);
+    }
   }
   create() {
-    this.xPos = START_X;
-    const { width, height } = GAME_CONFIG.viewport;
-    const { groundY, groundColor, lineColor, lineHeightPx } = GAME_CONFIG.lab;
-    const groundHeight = height - groundY;
-    this.add.rectangle(width / 2, groundY + groundHeight / 2, width, groundHeight, groundColor);
-    this.add.rectangle(width / 2, groundY, width, lineHeightPx, lineColor);
-    if (!this.textures.exists(this.asset.key)) {
-      document.body.dataset.ready = 'error';
-      document.getElementById('status')!.textContent = 'Falha ao carregar sprite de teste';
-      this.scene.pause();
-      return;
+    const flow = sceneFlow(this);
+    if (flow.state.phase === 'error') return;
+    try {
+      this.xPos = START_X;
+      const { width, height } = GAME_CONFIG.viewport;
+      const { groundY, groundColor, lineColor, lineHeightPx } = GAME_CONFIG.lab;
+      const groundHeight = height - groundY;
+      this.add.rectangle(width / 2, groundY + groundHeight / 2, width, groundHeight, groundColor);
+      this.add.rectangle(width / 2, groundY, width, lineHeightPx, lineColor);
+      if (!this.textures.exists(this.asset.key)) throw new Error('Sprite not loaded');
+      this.actor = createActor(this, this.asset, this.xPos, groundY);
+      this.controls = new BrowserControls(
+        document.getElementById('left') as HTMLButtonElement,
+        document.getElementById('right') as HTMLButtonElement,
+        document.getElementById('reset') as HTMLButtonElement
+      );
+      document.body.dataset.fixture = this.textures.exists(this.asset.key) ? 'loaded' : 'missing';
+      this.controls.clear();
+      flow.complete('lab');
+      reflectScene(flow);
+      this.report();
+    } catch (error) {
+      this.controls?.dispose();
+      this.controls = undefined;
+      flow.fail('lab', 'Falha ao carregar sprite de teste: ' + String(error));
+      reflectScene(flow);
+      console.error(error);
     }
-    this.actor = createActor(this, this.asset, this.xPos, groundY);
-    this.controls = new BrowserControls(
-      document.getElementById('left') as HTMLButtonElement,
-      document.getElementById('right') as HTMLButtonElement,
-      document.getElementById('reset') as HTMLButtonElement
-    );
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.controls.dispose());
-    document.body.dataset.fixture = this.textures.exists(this.asset.key) ? 'loaded' : 'missing';
-    this.report();
-    document.body.dataset.ready = 'true';
   }
   update(_time: number, delta: number) {
-    if (!this.controls) return;
+    if (!this.controls || !sceneFlow(this).playable) return;
     const { axis, reset } = this.controls.sample();
     if (reset) {
       this.controls.clear();

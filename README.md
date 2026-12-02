@@ -57,3 +57,5 @@ Consulte [VALIDATION.md](docs/VALIDATION.md) para evidências, resultados e bloq
 - [Configuração centralizada do runtime](docs/CONFIGURATION.md): parâmetros validados e como adaptar a base.
 
 - [Sistema de controles](docs/CONTROLS.md): teclado, mouse, toque e gamepad.
+
+- [Gerenciamento de cenas](docs/SCENES.md): ciclo de vida, transições e recuperação.
