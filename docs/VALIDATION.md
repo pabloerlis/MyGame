@@ -53,3 +53,9 @@ Etapa 3: Build Check do commit `7f0394ba264feceb73850206537ef35ff447de82` bem-su
 
 ### Test Check #1 — incompatibilidade do runner
 Capturas fornecidas pelo proprietário: testes unitários aprovados em 14 s; desktop e mobile falharam antes do Playwright, na instalação do Chromium, pois ubuntu-latest passou a Ubuntu 26.04 e Playwright 1.56.1 não oferece suporte a essa plataforma. Fixados os jobs que instalam Chromium em ubuntu-24.04 tanto no Test Check quanto na CI integrada. Sem alteração do lockfile ou dos testes. Nova execução pendente.
+
+### Test Check #2 — aprovação após correção
+Commit `86512a8543cbdf52a20c9175d87c2e487640d639`: Test Check run 46942386456 concluído com sucesso; jobs unitários, desktop e mobile aprovados. Game Studio CI run 46942386468: validate aprovado; deploy ignorado intencionalmente. Confirmado via API de listagem de runs e jobs. Evidências visuais ainda não inspecionadas.
+
+## Etapa 5 — configuração centralizada
+Extração dos parâmetros de runtime sem alterar os padrões do laboratório. Testes novos de imutabilidade, integração com movimento e rejeição de valores inválidos. Aguardando CI do commit correspondente.

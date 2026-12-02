@@ -1,10 +1,10 @@
 import Phaser from 'phaser';
+import { GAME_CONFIG } from '../config/game';
 import { move, START_X } from '../systems/movement';
 
 import type { SpriteAsset } from '../assets/catalog';
 import { queueSprite, createActor } from '../assets/phaserSprites';
 
-const FIXTURE = 'qa-walk';
 export class LabScene extends Phaser.Scene {
   private asset!: SpriteAsset;
   private xPos = START_X;
@@ -23,15 +23,18 @@ export class LabScene extends Phaser.Scene {
     const signal = this.cleanup.signal;
     this.xPos = START_X;
     this.left = this.right = false;
-    this.add.rectangle(320, 290, 640, 140, 0x252e38);
-    this.add.rectangle(320, 220, 640, 2, 0x59697a);
-    if (!this.textures.exists(FIXTURE)) {
+    const { width, height } = GAME_CONFIG.viewport;
+    const { groundY, groundColor, lineColor, lineHeightPx } = GAME_CONFIG.lab;
+    const groundHeight = height - groundY;
+    this.add.rectangle(width / 2, groundY + groundHeight / 2, width, groundHeight, groundColor);
+    this.add.rectangle(width / 2, groundY, width, lineHeightPx, lineColor);
+    if (!this.textures.exists(this.asset.key)) {
       document.body.dataset.ready = 'error';
       document.getElementById('status')!.textContent = 'Falha ao carregar sprite de teste';
       this.scene.pause();
       return;
     }
-    this.actor = createActor(this, this.asset, this.xPos, 220);
+    this.actor = createActor(this, this.asset, this.xPos, groundY);
     this.keys = this.input.keyboard!.createCursorKeys();
     const bind = (id: string, set: (value: boolean) => void) => {
       const button = document.getElementById(id)!;
@@ -50,21 +53,21 @@ export class LabScene extends Phaser.Scene {
       clear();
       this.actor.anims.stop();
       this.actor.setFlipX(false);
-      if (this.textures.exists(FIXTURE)) this.actor.setFrame(0);
+      if (this.textures.exists(this.asset.key)) this.actor.setFrame(0);
     }, { signal });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.cleanup.abort());
-    document.body.dataset.fixture = this.textures.exists(FIXTURE) ? 'loaded' : 'missing';
+    document.body.dataset.fixture = this.textures.exists(this.asset.key) ? 'loaded' : 'missing';
     this.report();
     document.body.dataset.ready = 'true';
   }
   update(_time: number, delta: number) {
     const axis = Number(this.right || this.keys.right.isDown) - Number(this.left || this.keys.left.isDown);
     const old = this.xPos;
-    this.xPos = move(this.xPos, axis, Math.min(delta, 100) / 1000);
+    this.xPos = move(this.xPos, axis, Math.min(delta, GAME_CONFIG.movement.maxDeltaMs) / 1000);
     this.actor.x = this.xPos;
     if (axis) this.actor.setFlipX(axis < 0);
-    if (this.anims.exists(FIXTURE)) {
-      if (old !== this.xPos) this.actor.play(FIXTURE, true);
+    if (this.anims.exists(this.asset.key)) {
+      if (old !== this.xPos) this.actor.play(this.asset.key, true);
       else if (this.actor.anims.isPlaying) {
         this.actor.anims.stop();
         this.actor.setFrame(0);
