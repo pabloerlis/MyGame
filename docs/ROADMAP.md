@@ -16,6 +16,7 @@
 - [x] Criar Test Check com jobs unitários e matriz Chromium desktop/mobile, relatórios e regressões.
 - [x] Confirmar Test Check aprovado (run 46942386456); inspeção visual completa permanece para homologação.
 - [x] Homologar configuração centralizada de runtime, validação e regressões (etapa 5; Test Check run 46946762607).
+- [ ] Homologar sistema de controles (etapa 6: teclado, mouse, touchscreen e gamepad).
 ## Etapas reservadas a futuros jogos (não bloqueiam a base técnica)
 
 - [ ] Aprovar conceito e direção artística.

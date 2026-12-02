@@ -7,6 +7,7 @@ O módulo não importa Phaser, DOM ou bibliotecas externas e valida os parâmetr
 |---|---|
 | viewport | Resolução lógica, cor de fundo e modo pixel art |
 | movement | Posição inicial, velocidade em px/s, margem lateral e limite de delta em ms |
+| controls | Teclas de direção/reset e deadzone do gamepad |
 | lab | Altura do chão, cores e espessura da linha |
 | assets | Caminhos relativos dos catálogos e chave reservada da fixture QA |
 

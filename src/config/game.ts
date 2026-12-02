@@ -2,12 +2,13 @@
 export interface GameConfig {
   viewport: { width: number; height: number; backgroundColor: string; pixelArt: boolean };
   movement: { startX: number; speedPxPerSecond: number; marginPx: number; maxDeltaMs: number };
+  controls: { leftKeys: readonly string[]; rightKeys: readonly string[]; resetKey: string; gamepadDeadzone: number };
   lab: { groundY: number; groundColor: number; lineColor: number; lineHeightPx: number };
   assets: { productionCatalog: string; labCatalog: string; fixtureKey: string };
 }
 
 export function defineGameConfig(config: GameConfig) {
-  const { viewport: v, movement: m, lab: l, assets: a } = config;
+  const { viewport: v, movement: m, lab: l, assets: a, controls: c } = config;
   const positive = (n: number) => Number.isFinite(n) && n > 0;
   if (!Number.isInteger(v.width) || !Number.isInteger(v.height) || !positive(v.width) || !positive(v.height))
     throw new Error('Invalid viewport dimensions');
@@ -23,8 +24,14 @@ export function defineGameConfig(config: GameConfig) {
     throw new Error('Invalid laboratory ground configuration');
   if (!a.productionCatalog.trim() || !a.labCatalog.trim() || a.productionCatalog === a.labCatalog || !a.fixtureKey.trim())
     throw new Error('Invalid asset configuration');
+  const keys = [...c.leftKeys, ...c.rightKeys, c.resetKey];
+  if (!c.leftKeys.length || !c.rightKeys.length || keys.some(k => !k.trim()) ||
+      new Set(keys).size !== keys.length || !Number.isFinite(c.gamepadDeadzone) ||
+      c.gamepadDeadzone < 0 || c.gamepadDeadzone >= 1)
+    throw new Error('Invalid controls configuration');
   return Object.freeze({
     viewport: Object.freeze({ ...v }), movement: Object.freeze({ ...m }),
+    controls: Object.freeze({ ...c, leftKeys: Object.freeze([...c.leftKeys]), rightKeys: Object.freeze([...c.rightKeys]) }),
     lab: Object.freeze({ ...l }), assets: Object.freeze({ ...a })
   });
 }
@@ -32,6 +39,7 @@ export function defineGameConfig(config: GameConfig) {
 export const GAME_CONFIG = defineGameConfig({
   viewport: { width: 640, height: 360, backgroundColor: '#18202c', pixelArt: true },
   movement: { startX: 320, speedPxPerSecond: 110, marginPx: 12, maxDeltaMs: 100 },
+  controls: { leftKeys: ['ArrowLeft', 'KeyA'], rightKeys: ['ArrowRight', 'KeyD'], resetKey: 'KeyR', gamepadDeadzone: 0.2 },
   lab: { groundY: 220, groundColor: 0x252e38, lineColor: 0x59697a, lineHeightPx: 2 },
   assets: { productionCatalog: 'assets/manifest.json', labCatalog: 'assets/_lab/manifest.json', fixtureKey: 'qa-walk' }
 });

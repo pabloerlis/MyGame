@@ -55,3 +55,5 @@ Consulte [VALIDATION.md](docs/VALIDATION.md) para evidências, resultados e bloq
 - [Catálogo de sprites em runtime](docs/ASSET_RUNTIME.md): carregamento e animação por metadados.
 
 - [Configuração centralizada do runtime](docs/CONFIGURATION.md): parâmetros validados e como adaptar a base.
+
+- [Sistema de controles](docs/CONTROLS.md): teclado, mouse, toque e gamepad.

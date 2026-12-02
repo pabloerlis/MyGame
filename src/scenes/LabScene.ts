@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { BrowserControls } from '../input/browserControls';
 import { GAME_CONFIG } from '../config/game';
 import { move, START_X } from '../systems/movement';
 
@@ -9,20 +10,14 @@ export class LabScene extends Phaser.Scene {
   private asset!: SpriteAsset;
   private xPos = START_X;
   private actor!: Phaser.GameObjects.Sprite;
-  private keys!: Phaser.Types.Input.Keyboard.CursorKeys;
-  private left = false;
-  private right = false;
-  private cleanup = new AbortController();
+  private controls!: BrowserControls;
   constructor() { super('lab'); }
   preload() {
     this.asset = this.registry.get('lab-fixture') as SpriteAsset;
     queueSprite(this, this.asset);
   }
   create() {
-    this.cleanup = new AbortController();
-    const signal = this.cleanup.signal;
     this.xPos = START_X;
-    this.left = this.right = false;
     const { width, height } = GAME_CONFIG.viewport;
     const { groundY, groundColor, lineColor, lineHeightPx } = GAME_CONFIG.lab;
     const groundHeight = height - groundY;
@@ -35,33 +30,29 @@ export class LabScene extends Phaser.Scene {
       return;
     }
     this.actor = createActor(this, this.asset, this.xPos, groundY);
-    this.keys = this.input.keyboard!.createCursorKeys();
-    const bind = (id: string, set: (value: boolean) => void) => {
-      const button = document.getElementById(id)!;
-      button.addEventListener('pointerdown', e => { button.setPointerCapture(e.pointerId); set(true); }, { signal });
-      for (const type of ['pointerup','pointercancel','lostpointercapture']) button.addEventListener(type, () => set(false), { signal });
-    };
-    bind('left', v => this.left = v);
-    bind('right', v => this.right = v);
-    const clear = () => {
-      this.left = this.right = false;
-      this.input.keyboard?.resetKeys();
-    };
-    window.addEventListener('blur', clear, { signal });
-    document.getElementById('reset')!.addEventListener('click', () => {
-      this.xPos = START_X;
-      clear();
-      this.actor.anims.stop();
-      this.actor.setFlipX(false);
-      if (this.textures.exists(this.asset.key)) this.actor.setFrame(0);
-    }, { signal });
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.cleanup.abort());
+    this.controls = new BrowserControls(
+      document.getElementById('left') as HTMLButtonElement,
+      document.getElementById('right') as HTMLButtonElement,
+      document.getElementById('reset') as HTMLButtonElement
+    );
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.controls.dispose());
     document.body.dataset.fixture = this.textures.exists(this.asset.key) ? 'loaded' : 'missing';
     this.report();
     document.body.dataset.ready = 'true';
   }
   update(_time: number, delta: number) {
-    const axis = Number(this.right || this.keys.right.isDown) - Number(this.left || this.keys.left.isDown);
+    if (!this.controls) return;
+    const { axis, reset } = this.controls.sample();
+    if (reset) {
+      this.controls.clear();
+      this.xPos = START_X;
+      this.actor.x = START_X;
+      this.actor.anims.stop();
+      this.actor.setFlipX(false);
+      this.actor.setFrame(0);
+      this.report();
+      return;
+    }
     const old = this.xPos;
     this.xPos = move(this.xPos, axis, Math.min(delta, GAME_CONFIG.movement.maxDeltaMs) / 1000);
     this.actor.x = this.xPos;
