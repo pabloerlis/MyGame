@@ -59,3 +59,5 @@ Commit `86512a8543cbdf52a20c9175d87c2e487640d639`: Test Check run 46942386456 co
 
 ## Etapa 5 — configuração centralizada
 Extração dos parâmetros de runtime sem alterar os padrões do laboratório. Testes novos de imutabilidade, integração com movimento e rejeição de valores inválidos. Aguardando CI do commit correspondente.
+
+Etapa 5 aprovada em 2026-12-02: commit `56fd71cb70ed6be31111fe03a7b95228b51717ff`; Build Check 46946762478, Test Check 46946762607 (unit, desktop e mobile aprovados), Game Studio CI 46946762447 e 46947841003 concluídos com sucesso. Deploy ignorado intencionalmente. Verificado via API de runs e jobs. Inspeção visual permanece pendente.

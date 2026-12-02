@@ -15,7 +15,7 @@
 - [x] Implementar carregamento de sprites por catálogo, adaptador Phaser e testes de contrato.
 - [x] Criar Test Check com jobs unitários e matriz Chromium desktop/mobile, relatórios e regressões.
 - [x] Confirmar Test Check aprovado (run 46942386456); inspeção visual completa permanece para homologação.
-- [ ] Homologar configuração centralizada de runtime, validação e regressões (etapa 5).
+- [x] Homologar configuração centralizada de runtime, validação e regressões (etapa 5; Test Check run 46946762607).
 ## Etapas reservadas a futuros jogos (não bloqueiam a base técnica)
 
 - [ ] Aprovar conceito e direção artística.
