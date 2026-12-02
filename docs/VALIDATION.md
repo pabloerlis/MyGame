@@ -1,0 +1,32 @@
+# Registro de validação da base
+
+## 2026-12-02 — validação independente no ambiente ChatGPT
+
+Código de referência: `b0e47a5815db83bd837005461cda00efeabd6cfb`. Os arquivos de código/teste utilizados foram conferidos por Git blob SHA contra o repositório.
+
+| Etapa | Resultado |
+|---|---|
+| Python: unittest discover -s tests/python -v | 6 testes aprovados, 0 falhas |
+| TypeScript: node --experimental-strip-types --test tests/unit/*.test.ts | 2 testes aprovados, 0 falhas |
+| python -m tools.validate_assets | Aprovado, manifesto de produção vazio (0 assets) |
+| python -m tools.prepare_lab | Aprovado, seis frames sintéticos gerados |
+| Inspeção do contact sheet | Seis poses visíveis sobre os dois fundos, sem corte aparente; não equivale a playtest no navegador |
+| npm / instalação de dependências | Bloqueada por DNS EAI_AGAIN no acesso a registry.npmjs.org |
+| Typecheck, build Phaser e Playwright | Não executados |
+| GitHub Actions | Nenhum run encontrado na consulta por SHA/evento |
+| package-lock.json | Ausente na consulta |
+
+Ambiente independente: Node 22.16.0, Python 3.13, Pillow 12.3.0 (CI configurada com Python 3.12 e Pillow 12.1.1). Não confundir resultados locais com homologação de Actions.
+
+### Evidência de identidade dos arquivos testados
+- tools/sprites.py: f2ea07896197004df0b125244ea274afb0525950
+- tools/validate_assets.py: 4b3b8319fbb39fc9143ad9ff5dfd2a1562ce5080
+- tools/demo_sprites.py: ff64c27b8103ec10879cb4831e8dc49a2ca647f8
+- tools/prepare_lab.py: 83c897fa3d6686a755bb3c6412a1e37f16c02b45
+- tests/python/test_sprites.py: 784f1d21a0bea90f3662d2f213d76d4b59dc75c1
+- public/assets/manifest.json: 8688fdc7030963afee7239edcd32b92f9099fa9c
+- src/systems/movement.ts: 96f367ed8eee021458974539d2d9be9d1a6a7b70
+- tests/unit/movement.test.ts: a50c85b8c5238facb22daab8a90ce1f5e80b1293
+
+### Gate para copiar a base
+Ainda pendente: execução real da CI, instalação com npm ci, typecheck, build, Playwright, inspeção das evidências do navegador e confirmação de lockfile versionado. Inicie Game Studio CI com persist_lockfile=true e publish=false. Verifique configurações de Actions se não houver Run workflow. A issue #1 registra a solicitação anterior.

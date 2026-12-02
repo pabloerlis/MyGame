@@ -42,3 +42,6 @@ A CI gera o lockfile inicial quando ausente, instala com npm ci e o registra na 
 - [Sprite Workshop](.github/workflows/sprite-workshop.yml): processamento manual de PNGs no GitHub Actions.
 
 O laboratório usa uma sequência geométrica sintética gerada durante a CI para verificar idle/walk e controles; não é um personagem final. Para execução fora da CI, rode a preparação antes de iniciar ou compilar.
+
+## Estado de validação
+Consulte [VALIDATION.md](docs/VALIDATION.md) para evidências, resultados e bloqueios da homologação da base.

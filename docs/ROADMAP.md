@@ -6,6 +6,7 @@
 - [x] Integrar fixture de animação ao laboratório e adicionar testes Playwright.
 - [x] Automatizar bootstrap, instalação reproduzível e versionamento do lockfile após validação.
 - [x] Documentar cópias independentes e disparo da CI pelo proprietário.
+- [x] Validar independentemente os oito testes unitários e a geração de sprites (ver VALIDATION.md).
 - [ ] Confirmar execução CI, commit do lockfile e inspecionar evidências visuais.
 ## Etapas reservadas a futuros jogos (não bloqueiam a base técnica)
 
