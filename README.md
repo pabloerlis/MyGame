@@ -45,3 +45,5 @@ O laboratório usa uma sequência geométrica sintética gerada durante a CI par
 
 ## Estado de validação
 Consulte [VALIDATION.md](docs/VALIDATION.md) para evidências, resultados e bloqueios da homologação da base.
+
+- [Catálogo de sprites em runtime](docs/ASSET_RUNTIME.md): carregamento e animação por metadados.

@@ -1,8 +1,12 @@
 import Phaser from 'phaser';
 import { move, START_X } from '../systems/movement';
 
+import type { SpriteAsset } from '../assets/catalog';
+import { queueSprite, createActor } from '../assets/phaserSprites';
+
 const FIXTURE = 'qa-walk';
 export class LabScene extends Phaser.Scene {
+  private asset!: SpriteAsset;
   private xPos = START_X;
   private actor!: Phaser.GameObjects.Sprite;
   private keys!: Phaser.Types.Input.Keyboard.CursorKeys;
@@ -11,7 +15,8 @@ export class LabScene extends Phaser.Scene {
   private cleanup = new AbortController();
   constructor() { super('lab'); }
   preload() {
-    this.load.spritesheet(FIXTURE, 'assets/_lab/atlas.png', { frameWidth: 64, frameHeight: 64 });
+    this.asset = this.registry.get('lab-fixture') as SpriteAsset;
+    queueSprite(this, this.asset);
   }
   create() {
     this.cleanup = new AbortController();
@@ -20,10 +25,13 @@ export class LabScene extends Phaser.Scene {
     this.left = this.right = false;
     this.add.rectangle(320, 290, 640, 140, 0x252e38);
     this.add.rectangle(320, 220, 640, 2, 0x59697a);
-    this.actor = this.add.sprite(this.xPos, 220, FIXTURE, 0).setOrigin(32 / 64, 53 / 64);
-    if (this.textures.exists(FIXTURE) && !this.anims.exists(FIXTURE)) {
-      this.anims.create({ key: FIXTURE, frames: this.anims.generateFrameNumbers(FIXTURE, { start: 0, end: 5 }), frameRate: 10, repeat: -1 });
+    if (!this.textures.exists(FIXTURE)) {
+      document.body.dataset.ready = 'error';
+      document.getElementById('status')!.textContent = 'Falha ao carregar sprite de teste';
+      this.scene.pause();
+      return;
     }
+    this.actor = createActor(this, this.asset, this.xPos, 220);
     this.keys = this.input.keyboard!.createCursorKeys();
     const bind = (id: string, set: (value: boolean) => void) => {
       const button = document.getElementById(id)!;

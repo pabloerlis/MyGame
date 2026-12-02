@@ -20,3 +20,6 @@ Reutilize a arquitetura atual. Introduza Boot/Preload para carregar recursos, ce
 
 ## Gates
 Build/typecheck, teste de regra, Playwright de boot/ação/reset, evidência em desktop e mobile. Compare animação quadro a quadro e colisões em overlay de debug. Verifique não acumular listeners e objetos após reinícios. Não chame um retângulo provisório de personagem final.
+
+## Adaptador de sprites do template
+Use src/assets/catalog.ts e src/assets/phaserSprites.ts para carregar e animar assets registrados. O BootScene fornece os catálogos; não repita paths, geometria, pivôs e temporização no código da cena. Consulte docs/ASSET_RUNTIME.md.

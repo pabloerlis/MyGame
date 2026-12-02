@@ -30,3 +30,5 @@ CI gera fixture geométrica sintética, roda testes e publica artefato sprite-pi
 
 ## Teste dentro da engine
 `python -m tools.prepare_lab` gera evidências e copia somente o atlas e metadados sintéticos para `public/assets/_lab/` (ignorado pelo Git). A CI executa este comando antes do build. A cena usa o atlas para validar carregamento, animação walk/idle, orientação e movimento. Playwright captura estados e verifica a troca de animação. O material é uma fixture, não uma aprovação estética.
+
+A preparação também cria um manifesto separado de QA. O carregamento no Phaser usa os metadados em vez de dimensões e tempos fixos; veja ASSET_RUNTIME.md.
