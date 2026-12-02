@@ -1,6 +1,6 @@
 # Instruções permanentes — MyGame
 
-Leia este arquivo no início de toda tarefa. Em modo Chat, não presuma que skills são carregadas automaticamente: abra explicitamente .agents/skills/game-studio-chat/SKILL.md e a referência oficial adequada em docs/UPSTREAM.md.
+Leia este arquivo no início de toda tarefa. Em modo Chat, não presuma que skills são carregadas automaticamente: abra explicitamente .agents/skills/game-studio-chat/SKILL.md e as skills especialistas locais que ele indicar. Consulte .agents/skills/README.md para o catálogo. docs/UPSTREAM.md registra inspiração e referências opcionais; não é necessário consultar o upstream a cada tarefa.
 
 - Trabalhe pelo GitHub e Actions; não dependa de terminal local do usuário, editor gráfico, Codex, MCP externo ou chaves de API.
 - Preserve código e assets existentes; leia antes de alterar. Divida mudanças em incrementos pequenos e testáveis, sem expandir escopo sem aprovação.

@@ -2,7 +2,7 @@
 
 Fonte: https://github.com/openai/plugins/tree/main/plugins/game-studio
 
-A skill local adapta o processo ao modo Chat e CI, sem republicar os arquivos upstream. As referências abaixo são consultadas diretamente pelo agente quando necessárias. Scripts de terceiros não são executados automaticamente; revise licença e código antes de usar.
+As nove skills oficiais foram lidas integralmente para elaborar procedimentos autorais em português na biblioteca .agents/skills. O roteamento, arquitetura, runtime 2D/3D, UI, sprites e QA foram adaptados para Chat + Actions, com módulos adicionais de game design e entrega. As referências abaixo são opcionais para aprofundamento, não dependências de execução. Scripts de terceiros não são executados automaticamente; revise licença e código antes de usar.
 
 | Tarefa | Skill oficial |
 |---|---|
@@ -16,4 +16,4 @@ A skill local adapta o processo ao modo Chat e CI, sem republicar os arquivos up
 | React Three Fiber | [react-three-fiber-game](https://github.com/openai/plugins/blob/main/plugins/game-studio/skills/react-three-fiber-game/SKILL.md) |
 | Assets 3D | [web-3d-asset-pipeline](https://github.com/openai/plugins/blob/main/plugins/game-studio/skills/web-3d-asset-pipeline/SKILL.md) |
 
-O plugin oficial não está instalado no modo Chat por este repositório; o agente lê estas referências explicitamente.
+O plugin oficial não está instalado no modo Chat por este repositório; o agente lê as skills locais explicitamente.

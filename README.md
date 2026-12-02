@@ -4,7 +4,7 @@ Laboratório de desenvolvimento de jogos 2D via ChatGPT (modo Chat), GitHub e Gi
 
 ## Fluxo
 1. No chat, descreva uma tarefa e peça para ler AGENTS.md e a skill do projeto.
-2. O agente consulta código, documentação e fontes oficiais, implementa e registra commits.
+2. O agente lê as skills especialistas locais, consulta código e documentação, implementa e registra commits.
 3. Actions instala dependências, verifica tipos, roda testes e compila.
 4. Consulte Actions para baixar o jogo compilado e evidências (screenshots e relatório Playwright).
 5. Para publicar no navegador, configure Settings > Pages > Source: GitHub Actions e execute manualmente o workflow com publish=true. A publicação é opcional; não é realizada por padrão.
@@ -27,6 +27,7 @@ A primeira instalação gera package-lock.json; a CI disponibiliza o lockfile ju
 ## Referências
 - [Regras para agentes](AGENTS.md)
 - [Skill local Game Studio Chat](.agents/skills/game-studio-chat/SKILL.md)
+- [Biblioteca local de skills (11)](.agents/skills/README.md)
 - [Catálogo oficial Game Studio](docs/UPSTREAM.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Direção artística](docs/ART.md)

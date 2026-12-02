@@ -1,26 +1,36 @@
 ---
 name: game-studio-chat
-description: Desenvolver jogos web por ChatGPT em modo Chat e GitHub Actions, roteando tarefas para arquitetura, Phaser, sprites, UI e playtest.
+description: Orquestrar tarefas de jogos web, selecionar especialistas locais e controlar o ciclo de entrega por Chat e GitHub Actions.
 ---
 
-# Game Studio Chat
+# game-studio-chat
 
-Skill local original, inspirada na divisão de responsabilidades do OpenAI Game Studio. Não é o plugin oficial instalado. Leia AGENTS.md e docs/UPSTREAM.md antes de escolher uma especialidade.
+## Contrato de entrada
+Leia AGENTS.md, README, roadmap, código afetado e última CI. Especifique objetivo do jogador, resultado observável, restrições, dependências e como provar a entrega. Diferencie ideia, protótipo, produção e correção. Não invente decisões criativas: se não forem necessárias, deixe em aberto; se forem necessárias, use protótipo reversível e documente.
 
-## Entrada e roteamento
-Identifique tarefa, objetivo observável e restrições. Consulte a skill oficial correspondente pelo link do catálogo: arquitetura (web-game-foundations), implementação 2D (phaser-2d-game), interface (game-ui-frontend), recursos 2D (sprite-pipeline), QA (game-playtest). Para 3D, só migre mediante decisão explícita; consulte as três referências 3D. Em modo Chat, leia os arquivos manualmente e não presuma carregamento automático.
+## Roteador
+Abra a skill local mais específica e as dependências necessárias, não todas de uma vez:
+- Estrutura, decisões técnicas, salvamento, controles: ../game-architecture/SKILL.md.
+- Phaser, cenas, combate, movimento, física 2D: ../phaser-development/SKILL.md.
+- Sprites, animações, efeitos pixel art: ../sprite-production/SKILL.md.
+- HUD, menus, UX e acessibilidade: ../game-interface/SKILL.md.
+- Testes, screenshots, reprodução de bugs: ../game-quality/SKILL.md.
+- Three.js imperativo: ../three-runtime/SKILL.md.
+- 3D dentro de React: ../react-three-runtime/SKILL.md.
+- Modelos e materiais 3D: ../asset-production-3d/SKILL.md.
+- Commits, CI, artefatos e distribuição: ../github-delivery/SKILL.md.
+- Loop, mecânicas, conteúdo e balanceamento: ../game-design/SKILL.md.
 
-## Ciclo obrigatório
-1. Inspecione arquivos, último commit e resultados da CI.
-2. Defina critérios verificáveis e identifique dependências. Se houver dúvida estética não bloqueante, mantenha placeholder explicitamente rotulado.
-3. Implemente a menor mudança coerente. Separe simulação, entrada, apresentação e assets; use dados configuráveis.
-4. Crie ou atualize testes unitários e Playwright; mantenha ações do jogador reproduzíveis e estado observável sem expor segredos.
-5. Faça commit atômico e consulte Actions. Corrija regressões com base em logs; não invente resultados.
-6. Para mudanças visuais, capture imagens de estados relevantes e viewport desktop/mobile; inspecione as evidências quando acessíveis. Peça validação humana quando necessário.
-7. Resuma arquivos, commit, estado da CI, decisões e limitações.
+## Método
+1. Identifique versão atual e escolha uma fatia vertical mínima. Para laboratório, valide um componente isolado antes de combinar sistemas.
+2. Defina critério de aceitação funcional e visual, estado inicial, entradas e resultado.
+3. Consulte especialistas; mantenha contrato de interfaces entre estado, apresentação e assets.
+4. Implemente e teste. Mantenha mudanças pequenas; sem dependências novas sem motivo.
+5. Envie commit atômico e consulte a execução correspondente. Inspecione resultados, corrija falhas e registre o que de fato foi validado.
+6. Entregue referências ao commit, artefatos e limitações. Não confunda CI verde com qualidade visual aprovada.
 
-## Pipeline artístico
-Aprove um quadro de referência antes de animar. Produza uma sequência coerente; normalize dimensões, pivô, baseline, transparência e duração por frame. Valide silhueta, anatomia, escala e continuidade. Use nearest-neighbor e uma escala inteira quando viável. Registre metadados no manifesto. Não confunda imagem conceitual com spritesheet funcional.
+## Escolha de tecnologia
+Phaser/TS/Vite é a base 2D atual. Three.js é opção 3D fora de React; R3F quando a aplicação depende de React. Não migre a engine sem autorização. Para novos experimentos, prefira módulo isolado. Acessibilidade e QA se aplicam a todas as rotas.
 
-## Definição de pronto
-Build e testes pertinentes aprovados, sem erros de console observados, mudanças documentadas e evidência visual disponível para tarefas gráficas. Se CI ou screenshots não forem acessíveis, reporte a pendência. Publicação é opt-in.
+## Finalização
+Critérios atendidos, regressões cobertas, documentação atualizada, evidências disponíveis, publicação apenas com autorização. Em Chat, carregue explicitamente cada SKILL.md; não presuma agente autônomo ou execução em segundo plano.
