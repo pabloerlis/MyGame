@@ -9,11 +9,12 @@
 - [x] Separar geração e versionamento inicial do lockfile da compilação.
 - [x] Confirmar package-lock.json versionado e instalação limpa sem scripts (commit fea09b0).
 - [x] Corrigir assinatura de Texture.has e separar verificação de compilação.
-- [ ] Confirmar Build Check aprovado (typecheck, build e artefato).
+- [x] Confirmar Build Check aprovado (confirmação do proprietário; logs não acessíveis pelo conector).
 - [x] Documentar cópias independentes e disparo da CI pelo proprietário.
 - [x] Validar independentemente os oito testes unitários e a geração de sprites (ver VALIDATION.md).
 - [x] Implementar carregamento de sprites por catálogo, adaptador Phaser e testes de contrato.
-- [ ] Confirmar execução dos testes integrados em CI e inspecionar evidências visuais.
+- [x] Criar Test Check com jobs unitários e matriz Chromium desktop/mobile, relatórios e regressões.
+- [ ] Confirmar Test Check aprovado; inspeção visual completa permanece para homologação.
 ## Etapas reservadas a futuros jogos (não bloqueiam a base técnica)
 
 - [ ] Aprovar conceito e direção artística.

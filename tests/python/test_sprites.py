@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw
 from tools.sprites import reference, normalize, register
 from tools.validate_assets import validate
 from tools.demo_sprites import demo
+from tools.prepare_lab import prepare
 
 class PipelineTests(unittest.TestCase):
     def setUp(self):
@@ -79,6 +80,18 @@ class PipelineTests(unittest.TestCase):
         meta = demo(self.root/"demo")
         self.assertEqual(meta["frameCount"],6)
         self.assertEqual(meta["pivot"],[32,53])
+
+    def test_prepared_lab_catalog(self):
+        asset_root = self.root / "assets"
+        target = asset_root / "_lab"
+        prepare(self.root / "evidence", target)
+        catalog = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(validate(catalog, asset_root), 1)
+        entry = catalog["characters"][0]
+        self.assertEqual(entry["key"], "qa-walk")
+        self.assertEqual(entry["frameCount"], 6)
+        self.assertTrue((target / "atlas.png").is_file())
+        self.assertFalse((asset_root / "manifest.json").exists())
 
 if __name__ == "__main__":
     unittest.main()

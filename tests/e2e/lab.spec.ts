@@ -9,6 +9,7 @@ test('boots, moves, resets and captures evidence', async ({ page }, info) => {
   await expect(page.locator('body')).toHaveAttribute('data-fixture', 'loaded');
   await expect(page.locator('body')).toHaveAttribute('data-animation', 'idle');
   await expect(page.locator('#status')).toHaveText('X: 320');
+  await expect(page.locator('body')).toHaveAttribute('data-frame', '0');
   await page.screenshot({ path: info.outputPath('initial.png') });
   await page.keyboard.down('ArrowRight');
   await expect.poll(async () => Number((await page.locator('#status').innerText()).split(': ')[1])).toBeGreaterThan(340);
@@ -19,6 +20,7 @@ test('boots, moves, resets and captures evidence', async ({ page }, info) => {
   await expect(page.locator('body')).toHaveAttribute('data-animation', 'idle');
   await page.getByRole('button', { name: 'Reiniciar' }).click();
   await expect(page.locator('#status')).toHaveText('X: 320');
+  await expect(page.locator('body')).toHaveAttribute('data-frame', '0');
   expect(errors).toEqual([]);
 });
 
@@ -50,4 +52,36 @@ test('touch controls support a held press on mobile', async ({ page, browserName
     await cdp.detach();
   }
   await expect(page.locator('body')).toHaveAttribute('data-animation', 'idle');
+});
+
+test('held input stops on release and reset restores position', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  try {
+    await page.keyboard.down('ArrowLeft');
+    await expect.poll(async () => Number((await page.locator('#status').innerText()).split(': ')[1])).toBeLessThan(300);
+  } finally {
+    await page.keyboard.up('ArrowLeft');
+  }
+  await expect(page.locator('body')).toHaveAttribute('data-animation', 'idle');
+  const stopped = await page.locator('#status').innerText();
+  await page.evaluate(() => new Promise<void>(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+  }));
+  await expect(page.locator('#status')).toHaveText(stopped);
+  await page.getByRole('button', { name: 'Reiniciar' }).click();
+  await expect(page.locator('#status')).toHaveText('X: 320');
+  await expect(page.locator('body')).toHaveAttribute('data-frame', '0');
+});
+
+test('invalid lab catalog reports a boot error instead of false readiness', async ({ page }, info) => {
+  await page.route('**/assets/_lab/manifest.json', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ schemaVersion: 999 })
+  }));
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'error');
+  await expect(page.locator('#status')).toContainText('Erro no catálogo');
+  await page.screenshot({ path: info.outputPath('invalid-catalog.png') });
 });

@@ -23,3 +23,6 @@ Execute npm run check, npm run test:unit, npm run build, npm run test:e2e confor
 
 ## Relatório
 Cada defeito: severidade, efeito para o jogador, versão, passos, esperado/observado, evidência e provável módulo. Priorize bloqueadores de boot, crash, perda de estado e controle. Declare separadamente testes automáticos aprovados, inspeção visual e avaliação humana; nunca invente resultado.
+
+## Test Check
+Use o workflow .github/workflows/test-check.yml para validação isolada de testes. Consulte os três jobs (unit, desktop, mobile), artefatos unit-test-evidence e browser-*-evidence e relatórios. O cenário touch é intencionalmente ignorado no desktop. Não considere execução com falha ou skip inesperado aprovada. Testes de boot/erro e release/reset são regressões obrigatórias para mudanças relacionadas.

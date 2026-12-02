@@ -46,6 +46,9 @@ O laboratório usa uma sequência geométrica sintética gerada durante a CI par
 ## Verificação isolada de compilação
 [Build Check](.github/workflows/build-check.yml) instala dependências versionadas, verifica TypeScript, prepara assets, compila Vite e valida o conteúdo do dist sem executar testes Playwright ou publicar.
 
+## Testes automatizados
+[Test Check](.github/workflows/test-check.yml) executa testes unitários e Playwright em Chromium desktop e mobile em jobs independentes. Os relatórios HTML, JSON, JUnit, logs unitários e screenshots/traces são publicados como artefatos. Não publica o jogo.
+
 ## Estado de validação
 Consulte [VALIDATION.md](docs/VALIDATION.md) para evidências, resultados e bloqueios da homologação da base.
 
