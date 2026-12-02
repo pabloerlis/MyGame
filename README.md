@@ -1,1 +1,32 @@
-# MyGame
+# MyGame — Game Studio
+
+Laboratório de desenvolvimento de jogos 2D via ChatGPT (modo Chat), GitHub e GitHub Actions. Não requer Codex, editor local ou API de IA paga.
+
+## Fluxo
+1. No chat, descreva uma tarefa e peça para ler AGENTS.md e a skill do projeto.
+2. O agente consulta código, documentação e fontes oficiais, implementa e registra commits.
+3. Actions instala dependências, verifica tipos, roda testes e compila.
+4. Consulte Actions para baixar o jogo compilado e evidências (screenshots e relatório Playwright).
+5. Para publicar no navegador, configure Settings > Pages > Source: GitHub Actions e execute manualmente o workflow com publish=true. A publicação é opcional; não é realizada por padrão.
+
+## Stack
+Phaser 3, TypeScript, Vite, Playwright e Node.js 22. A cena inicial é apenas um laboratório técnico; gênero, câmera definitiva, história e estilo ainda dependem de aprovação.
+
+## Desenvolvimento
+```sh
+npm install
+npm run dev
+npm run check
+npm run test:unit
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+A primeira instalação gera package-lock.json; a CI disponibiliza o lockfile junto aos artefatos até ele ser versionado. Depois, a CI usa npm ci.
+
+## Referências
+- [Regras para agentes](AGENTS.md)
+- [Skill local Game Studio Chat](.agents/skills/game-studio-chat/SKILL.md)
+- [Catálogo oficial Game Studio](docs/UPSTREAM.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Direção artística](docs/ART.md)
