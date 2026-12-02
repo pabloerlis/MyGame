@@ -26,3 +26,5 @@ Cada defeito: severidade, efeito para o jogador, versão, passos, esperado/obser
 
 ## Test Check
 Use o workflow .github/workflows/test-check.yml para validação isolada de testes. Consulte os três jobs (unit, desktop, mobile), artefatos unit-test-evidence e browser-*-evidence e relatórios. O cenário touch é intencionalmente ignorado no desktop. Não considere execução com falha ou skip inesperado aprovada. Testes de boot/erro e release/reset são regressões obrigatórias para mudanças relacionadas.
+
+Fixe os jobs que instalam Chromium em ubuntu-24.04 enquanto Playwright 1.56.1 estiver versionado. Não use ubuntu-latest para esses jobs sem validar a compatibilidade do navegador e do sistema.

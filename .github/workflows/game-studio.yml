@@ -22,7 +22,7 @@ concurrency:
 jobs:
   validate:
     if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && github.event.issue.title == '[studio-ci] validate')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

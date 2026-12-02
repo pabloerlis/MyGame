@@ -50,3 +50,6 @@ Etapa 2 concluída: proprietário confirmou execução bem-sucedida; commit auto
 
 ## Etapas 3 e 4
 Etapa 3: Build Check do commit `7f0394ba264feceb73850206537ef35ff447de82` bem-sucedido conforme confirmação do proprietário. A consulta do conector não retornou os logs, logo não foi uma verificação independente. Etapa 4: Test Check executa 7 testes Python, 7 testes TypeScript e 5 cenários Playwright em dois projetos (9 execuções previstas e 1 skip intencional de toque em desktop). Resultado real pendente. A aprovação automática não substitui a revisão visual.
+
+### Test Check #1 — incompatibilidade do runner
+Capturas fornecidas pelo proprietário: testes unitários aprovados em 14 s; desktop e mobile falharam antes do Playwright, na instalação do Chromium, pois ubuntu-latest passou a Ubuntu 26.04 e Playwright 1.56.1 não oferece suporte a essa plataforma. Fixados os jobs que instalam Chromium em ubuntu-24.04 tanto no Test Check quanto na CI integrada. Sem alteração do lockfile ou dos testes. Nova execução pendente.
