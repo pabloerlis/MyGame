@@ -17,7 +17,7 @@ Obtenha quadro base aprovado, direção, resolução lógica, pivô, baseline, e
 6. Teste em cena com fundo claro e escuro, escala real e zoom, animação em loop e transições. Compare deslocamento de pivô, comprimento de membros e volume; peça avaliação humana quando estética não for objetiva.
 
 ## Chat + Actions
-A geração artística exige recurso de imagem disponível ou asset enviado pelo usuário; Actions processa, não cria arte por IA sozinho. Se necessário, implemente scripts próprios de referência, normalização e preview com Pillow, com fixtures e testes. Não pressuponha scripts oficiais instalados nem execute código externo sem revisão. Guarde originais e resultados separadamente. Nunca use pixel art meramente ilustrativa como asset aprovado.
+A geração artística exige recurso de imagem disponível ou asset enviado pelo usuário; Actions processa, não cria arte por IA sozinho. Use as ferramentas próprias já disponíveis: python -m tools.sprites (reference, normalize, register), python -m tools.validate_assets e python -m tools.demo_sprites. Leia docs/SPRITE_PIPELINE.md para os comandos e restrições. O workflow Sprite Workshop processa entradas versionadas; o workflow principal roda os testes e gera artefatos. Não pressuponha scripts oficiais instalados nem execute código externo sem revisão. Guarde originais e resultados separadamente. Nunca use pixel art meramente ilustrativa como asset aprovado.
 
 ## Gates
 Dimensões uniformes, transparência preservada, ausência de clipping, consistência anatômica e visual, baseline e pivô estáveis quando apropriado, duração correta, transições legíveis, manifesto válido e evidência em engine.

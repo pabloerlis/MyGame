@@ -31,3 +31,7 @@ A primeira instalação gera package-lock.json; a CI disponibiliza o lockfile ju
 - [Catálogo oficial Game Studio](docs/UPSTREAM.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Direção artística](docs/ART.md)
+
+## Ferramentas de produção
+- [Pipeline de sprites](docs/SPRITE_PIPELINE.md): referência, normalização, atlas, preview e registro de assets.
+- [Sprite Workshop](https://github.com/pabloerlis/MyGame/actions/workflows/sprite-workshop.yml): processamento manual de PNGs no GitHub Actions.

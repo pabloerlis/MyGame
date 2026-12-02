@@ -1,7 +1,9 @@
 # Roadmap
 
 - [x] Estrutura inicial, skill e regras de trabalho.
-- [ ] Validar pipeline CI e versionar lockfile.
+- [x] Implementar ferramentas de sprites, validador de assets, fixtures e testes.
+- [x] Integrar pipeline de sprites à CI e workflow manual.
+- [ ] Validar execução CI e versionar lockfile.
 - [ ] Aprovar conceito e direção artística.
 - [ ] Laboratório de personagem: quadro base, idle, walk/run, transições, controle.
 - [ ] Laboratório de combate: apenas após aprovação de mecânicas.
