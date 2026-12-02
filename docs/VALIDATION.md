@@ -64,3 +64,5 @@ Etapa 5 aprovada em 2026-12-02: commit `56fd71cb70ed6be31111fe03a7b95228b51717ff
 
 ## Etapa 6 — controles unificados
 Implementação do estado de entradas independente da engine, adaptador DOM/Gamepad, mapeamento centralizado e testes de unidade e browser (gamepad simulado). CI e teste físico pendentes. Sem publicação.
+
+Etapa 6 aprovada na CI em 2026-12-02: commit `be1c6809b26023fd2f5ad0c3456d902530861a07`; Build Check 46972173012, Test Check 46972173009 (unit, desktop e mobile aprovados), Game Studio CI 46972173018 concluídos com sucesso. Deploy ignorado intencionalmente. Verificado via API de runs e jobs. Gamepad físico e inspeção visual permanecem pendentes; testes de navegador simulam o Gamepad API.
