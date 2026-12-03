@@ -41,6 +41,9 @@ test('invalid boot catalog disables gameplay and allows retry', async ({ page },
   await expect(body).toHaveAttribute('data-scene', 'boot');
   await expect(page.getByRole('button', { name: 'Direita' })).toBeDisabled();
   await expect(reload).toBeEnabled();
+  await expect(reload).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#scene-status')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#status')).toBeInViewport({ ratio: 1 });
   await page.screenshot({ path: info.outputPath('boot-retry.png') });
   await page.unroute(pattern);
   await reload.click();
