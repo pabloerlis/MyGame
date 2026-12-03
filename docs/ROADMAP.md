@@ -17,7 +17,8 @@
 - [x] Confirmar Test Check aprovado (run 46942386456); inspeção visual completa permanece para homologação.
 - [x] Homologar configuração centralizada de runtime, validação e regressões (etapa 5; Test Check run 46946762607).
 - [x] Aprovar testes automatizados do sistema de controles (etapa 6; Test Check run 46972173009); gamepad físico e inspeção visual pendentes.
-- [ ] Homologar gerenciamento de cenas (etapa 7: carregamento, descarregamento, transições e recuperação).
+- [x] Homologar gerenciamento de cenas (etapa 7: carregamento, descarregamento, transições e recuperação; Test Check 47079788296 e Game Studio CI 47079788412).
+- [ ] Validar a base em uma cópia limpa, seguindo `docs/TEMPLATE.md` até o primeiro build e a primeira execução de testes, sem publicar.
 ## Etapas reservadas a futuros jogos (não bloqueiam a base técnica)
 
 - [ ] Aprovar conceito e direção artística.
